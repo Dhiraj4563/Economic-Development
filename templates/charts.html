@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Charts • Economic Development{% endblock %}
+{% block content %}
+<style>
+  .section-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #e3f2fd, #bbdefb);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    display: inline-block;
+  }
+  .filter-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+  .chart-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+  }
+  .chart-card:hover {
+    transform: translateY(-3px);
+  }
+  #btnCompare {
+    font-weight: bold;
+  }
+  .list-group-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .year-badge {
+    background-color: #0d6efd;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+  }
+</style>
+
+<h2 class="section-header mb-3">📊 Compare Countries <small class="text-muted">(Live Data)</small></h2>
+
+<div class="row g-3 align-items-end filter-box mb-4">
+  <div class="col-md-4">
+    <label class="form-label fw-semibold">🌏 Country 1</label>
+    <select id="country1" class="form-select shadow-sm">
+      {% for code, name in countries.items() %}
+      <option value="{{ code }}" {% if code=='IND' %}selected{% endif %}>{{ name }} ({{ code }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label fw-semibold">🌎 Country 2</label>
+    <select id="country2" class="form-select shadow-sm">
+      {% for code, name in countries.items() %}
+      <option value="{{ code }}" {% if code=='USA' %}selected{% endif %}>{{ name }} ({{ code }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <button id="btnCompare" class="btn btn-primary w-100 shadow-sm">🔍 Compare</button>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-6">
+    <div class="card chart-card h-100">
+      <div class="card-body">
+        <h6 class="card-title fw-bold">💰 GDP (current US$)</h6>
+        <canvas id="gdpChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card chart-card h-100">
+      <div class="card-body">
+        <h6 class="card-title fw-bold">📈 Inflation, CPI (annual %)</h6>
+        <canvas id="inflationChart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card chart-card h-100">
+      <div class="card-body">
+        <h6 class="card-title fw-bold">📉 Unemployment (% of labor force)</h6>
+        <canvas id="unempChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <h4 class="fw-bold text-success">📜 Economic Timeline</h4>
+  <ul id="timelineList" class="list-group">
+    <!-- Example format for when JS adds data:
+    <li class="list-group-item">
+      <span class="year-badge">2022</span>
+      GDP growth hit 6.8% driven by exports.
+    </li>
+    -->
+  </ul>
+</div>
+{% endblock %}

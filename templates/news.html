@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}News • Economic Development{% endblock %}
+{% block content %}
+<style>
+  .news-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .news-card {
+    background: linear-gradient(135deg, #f0f4ff, #e3f2fd);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  }
+  .news-icon {
+    font-size: 2rem;
+    color: #1976d2;
+    margin-bottom: 0.5rem;
+  }
+  .news-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #0d47a1;
+    margin-bottom: 0.3rem;
+  }
+  .news-meta {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.6rem;
+  }
+  .news-tag {
+    display: inline-block;
+    background-color: #1976d2;
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    margin-right: 0.4rem;
+  }
+  .news-description {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.4;
+  }
+</style>
+
+<h2 style="color:#0d47a1; text-align:center;">📰 Latest Economic News</h2>
+<p style="text-align:center; max-width:700px; margin:0 auto; color:#555;">
+  Stay updated with recent developments in global trade, infrastructure, technology, and more. 
+  This page currently uses static content, but can be connected to a live news API in the future.
+</p>
+
+<div class="news-container">
+  <div class="news-card">
+    <div class="news-icon">🌐</div>
+    <div class="news-title">Global trade shows signs of recovery</div>
+    <div class="news-meta">Published: Aug 10, 2025 • <span class="news-tag">Trade</span></div>
+    <div class="news-description">
+      Following months of slowdown, global trade volumes have started to rise, 
+      driven by improved supply chains and renewed consumer demand.
+    </div>
+  </div>
+
+  <div class="news-card">
+    <div class="news-icon">🚛</div>
+    <div class="news-title">Infrastructure push boosts logistics efficiency</div>
+    <div class="news-meta">Published: Aug 8, 2025 • <span class="news-tag">Infrastructure</span></div>
+    <div class="news-description">
+      Strategic investments in ports, roads, and railways are 
+      enhancing delivery speeds and reducing operational costs for businesses.
+    </div>
+  </div>
+
+  <div class="news-card">
+    <div class="news-icon">💻</div>
+    <div class="news-title">Technology clusters expand high-skilled jobs</div>
+    <div class="news-meta">Published: Aug 5, 2025 • <span class="news-tag">Technology</span></div>
+    <div class="news-description">
+      Emerging technology hubs are creating thousands of high-skilled positions, 
+      boosting local economies and fostering innovation.
+    </div>
+  </div>
+</div>
+{% endblock %}

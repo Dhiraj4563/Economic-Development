@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Resources • Economic Development{% endblock %}
+{% block content %}
+<style>
+  .resources-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .resource-card {
+    background: linear-gradient(135deg, #f7f9fc, #e3f2fd);
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+  }
+  .resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  }
+  .resource-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    color: #1976d2;
+  }
+  .resource-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #0d47a1;
+    margin-bottom: 0.5rem;
+  }
+  .resource-description {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 0.8rem;
+  }
+  .resource-link {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background-color: #1976d2;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+  }
+  .resource-link:hover {
+    background-color: #0d47a1;
+  }
+</style>
+
+<h2 style="color:#0d47a1; text-align:center;">🌍 Valuable Resources for Economic Development</h2>
+<p style="text-align:center; max-width:700px; margin:0 auto; color:#555;">
+  Access reliable data sources to research, analyze, and understand economic development trends across the globe.
+</p>
+
+<div class="resources-container">
+  <div class="resource-card">
+    <div class="resource-icon">📊</div>
+    <div class="resource-title">World Bank Open Data</div>
+    <div class="resource-description">
+      Comprehensive datasets covering global development indicators, from poverty rates to infrastructure stats.
+    </div>
+    <a href="https://data.worldbank.org/" target="_blank" rel="noopener" class="resource-link">Explore Data</a>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-icon">💰</div>
+    <div class="resource-title">IMF Data</div>
+    <div class="resource-description">
+      Access economic and financial data from the International Monetary Fund, including reports and forecasts.
+    </div>
+    <a href="https://www.imf.org/en/Data" target="_blank" rel="noopener" class="resource-link">Explore Data</a>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-icon">📈</div>
+    <div class="resource-title">OECD Data</div>
+    <div class="resource-description">
+      Detailed statistics and analysis from the Organisation for Economic Co-operation and Development.
+    </div>
+    <a href="https://data.oecd.org/" target="_blank" rel="noopener" class="resource-link">Explore Data</a>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-icon">🌱</div>
+    <div class="resource-title">UNDP Human Development Reports</div>
+    <div class="resource-description">
+      In-depth reports and indexes focused on human development, inequality, and sustainability worldwide.
+    </div>
+    <a href="https://hdr.undp.org/data-center" target="_blank" rel="noopener" class="resource-link">Explore Data</a>
+  </div>
+</div>
+{% endblock %}
